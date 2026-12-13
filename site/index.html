@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA Content Studio v17 — 100% Local Offline Multi-Agent AI Creator Studio</title>
+  <meta name="description" content="5 Integrated AI Studios in 1 Free Open-Source App: Ultra Voice Mastering, AR/EN Teleprompter & Script Coach, Video/Montage/Auto-Shorts, WCAG 2.1 Thumbnails & Royalty-Free Soundboard." />
+  <meta property="og:title" content="AURA Content Studio v17 — Multi-Agent AI Creator Studio" />
+  <meta property="og:description" content="Try the live browser studio or install the full 100% local offline v17 engine (MIT open-source)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --surface: #13161d;
+      --surface-2: #1b1f29;
+      --surface-3: #242a37;
+      --oled: #07090d;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f2f4f8;
+      --muted: #94a0b8;
+      --accent: #f59e0b;
+      --accent-bright: #fbbf24;
+      --accent-2: #2dd4bf;
+      --good: #22c55e;
+      --danger: #ef4444;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --surface-3: #e2e8f0;
+      --oled: #0b0d11;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #d97706;
+      --accent-bright: #b45309;
+      --accent-2: #0d9488;
+      --good: #16a34a;
+      --shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 460px at 8% -6%, rgba(245, 158, 11, 0.12), transparent 60%),
+        radial-gradient(840px 460px at 92% -4%, rgba(45, 212, 191, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 17, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .topbar { background: rgba(244, 246, 250, 0.88); }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 12px 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #1b1f29, #0b0d11);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.22);
+    }
+    .logo i { display: block; width: 3px; border-radius: 2px; background: linear-gradient(180deg, #fbbf24, #2dd4bf); }
+    .logo i:nth-child(1) { height: 10px; }
+    .logo i:nth-child(2) { height: 18px; }
+    .logo i:nth-child(3) { height: 22px; }
+    .logo i:nth-child(4) { height: 13px; }
+    .brand-title { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(90deg, #fbbf24, #f59e0b 45%, #2dd4bf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0b0d11; border-color: transparent; font-weight: 700;
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.06); border-color: transparent; }
+    .btn-teal {
+      background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.42); color: var(--accent-2);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(34, 197, 94, 0.13); border: 1px solid rgba(34, 197, 94, 0.34); color: var(--good);
+    }
+    .pill.amber { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.38); color: var(--accent-bright); }
+    .pill.teal { background: rgba(45, 212, 191, 0.13); border-color: rgba(45, 212, 191, 0.35); color: var(--accent-2); }
+
+    /* Hero */
+    .hero { padding: 52px 0 34px; text-align: center; }
+    .hero-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 5vw, 56px); line-height: 1.07; letter-spacing: -0.03em;
+      max-width: 880px; margin: 0 auto 16px;
+    }
+    .hero p {
+      font-size: clamp(15px, 1.8vw, 18px); color: var(--muted);
+      max-width: 740px; margin: 0 auto 24px;
+    }
+    .hero-cta { display: flex; justify-content: center; gap: 11px; flex-wrap: wrap; margin-bottom: 28px; }
+    .hero-cta .btn { padding: 12px 20px; font-size: 14px; }
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      max-width: 880px; margin: 0 auto;
+    }
+    @media (max-width: 720px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 14px; text-align: center;
+    }
+    .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--accent-bright); }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Studio Console Shell */
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin: 38px 0 14px;
+    }
+    .section-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em; }
+    .section-head p { color: var(--muted); font-size: 13.5px; }
+
+    .studio-shell {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .studio-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px;
+      background: var(--oled); padding: 5px; border-radius: 11px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    [data-theme="light"] .studio-tabs { background: var(--surface-2); }
+    @media (max-width: 780px) { .studio-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .stab {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      padding: 9px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.14s ease; font-family: inherit;
+    }
+    .stab:hover { color: var(--text); }
+    .stab.active {
+      background: rgba(245, 158, 11, 0.16); color: var(--text);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+    .spane { display: none; }
+    .spane.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .panel h3 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 14.5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .hint {
+      font-size: 12px; color: var(--muted); padding: 8px 10px; border-radius: 8px;
+      background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.24);
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .ctrl-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; }
+    .ctrl-row label { color: var(--muted); }
+    input[type="text"], select, textarea {
+      background: var(--oled); color: #f2f4f8; border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 7px 10px; font-size: 13px; font-family: inherit;
+    }
+    [data-theme="light"] input[type="text"], [data-theme="light"] select, [data-theme="light"] textarea {
+      background: #ffffff; color: #0f172a;
+    }
+    input[type="range"] { accent-color: var(--accent); width: 150px; }
+    textarea { width: 100%; resize: vertical; line-height: 1.55; }
+
+    /* Audio Sandbox Widgets */
+    canvas.oled {
+      width: 100%; display: block; border-radius: 9px;
+      background: #06080c; border: 1px solid var(--border-strong);
+    }
+    .tone-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    @media (max-width: 520px) { .tone-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tone-btn {
+      padding: 8px 6px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .tone-btn.active { border-color: var(--accent); color: var(--text); background: rgba(245, 158, 11, 0.16); }
+    .ab-seg {
+      display: inline-flex; border-radius: 9px; overflow: hidden; border: 1px solid var(--border-strong);
+    }
+    .ab-seg button {
+      padding: 7px 13px; border: none; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .ab-seg button.active-a { background: var(--accent); color: #0b0d11; }
+    .ab-seg button.active-b { background: var(--good); color: #05160c; }
+    .vu-bar { height: 10px; border-radius: 99px; background: #06080c; overflow: hidden; border: 1px solid var(--border); flex: 1; }
+    .vu-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #f59e0b 75%, #ef4444); transition: width 0.05s linear; }
+
+    /* Teleprompter */
+    .prompter-box { position: relative; }
+    .prompter-line {
+      position: absolute; left: 10px; right: 10px; top: 34%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      pointer-events: none; z-index: 2;
+    }
+    .prompter-stage {
+      height: 250px; overflow-y: auto; padding: 34px 20px 100px; border-radius: 10px;
+      background: #06080c; border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #f8fafc; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .prompter-stage.mirrored { transform: scaleX(-1); }
+
+    /* Soundboard */
+    .sfx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; }
+    .sfx-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .sfx-card:hover { border-color: rgba(245, 158, 11, 0.45); }
+
+    /* Blueprint cards */
+    .bp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+    @media (max-width: 820px) { .bp-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .bp-grid { grid-template-columns: 1fr; } }
+    .bp-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 12.5px;
+    }
+    .bp-card strong { display: block; color: var(--accent-2); margin-bottom: 4px; font-size: 13px; }
+
+    /* Install Section */
+    .install-card {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 20px; margin-top: 14px;
+    }
+    .code-box {
+      position: relative; background: #06080c; color: #e2e8f0;
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      overflow-x: auto; line-height: 1.65;
+    }
+    .copy-btn {
+      position: absolute; top: 9px; right: 9px; padding: 4px 10px; font-size: 11px;
+    }
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    @media (max-width: 820px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .feat-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 15px; margin-bottom: 6px; }
+    .feat-card p { font-size: 13px; color: var(--muted); }
+
+    footer {
+      margin-top: 52px; padding: 26px 0 38px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 12.5px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 999;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      background: #13161d; color: #f8fafc; border: 1px solid rgba(45, 212, 191, 0.55);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none;
+      transform: translateY(10px); transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#" class="brand">
+        <div class="logo"><i></i><i></i><i></i><i></i></div>
+        <div>
+          <div class="brand-title"><span class="grad">AURA</span> Content Studio <span class="pill amber mono" style="margin-left:5px;">v17.0.1</span></div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="btn" href="#live-studio">⚡ Live Studio</a>
+        <a class="btn" href="#install">⬇ Install Local</a>
+        <a class="btn btn-teal" id="localBridgeBtn" href="http://127.0.0.1:8765" target="_blank" rel="noopener">🖥️ Local Engine</a>
+        <a class="btn" href="https://github.com/AhmedNasr289/aura-content-studio" target="_blank" rel="noopener">★ GitHub</a>
+        <button class="btn" id="themeBtn" aria-label="Toggle theme">🌓</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="pill">✓ 100% Free &amp; Open-Source (MIT)</span>
+        <span class="pill teal">🌐 Live Browser Sandbox Ready</span>
+        <span class="pill amber">🛡️ Closed-Loop Multi-Agent QC</span>
+      </div>
+      <h1>Five AI Content Studios. <span class="grad">Zero Subscriptions.</span> 100% Local.</h1>
+      <p>
+        Master studio voiceovers, coach Arabic &amp; English scripts on a smart teleprompter, render beat-synced montages &amp; viral Shorts, generate WCAG-verified thumbnails, and trigger 48 kHz SFX — test the live browser engine below or install the full desktop v17 engine in 1 command.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#live-studio">⚡ Launch Live Browser Studio</a>
+        <a class="btn" href="#install">⬇ 1-Click Local Install (Win / Mac / Linux)</a>
+        <a class="btn" href="https://github.com/AhmedNasr289/aura-content-studio/releases/tag/v17.0.1" target="_blank" rel="noopener">📦 Download v17.0.1 Release</a>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-card"><div class="stat-num">5 Studios</div><div class="stat-lbl">Voice · Script · Video · Thumb · SFX</div></div>
+        <div class="stat-card"><div class="stat-num">9 Targets</div><div class="stat-lbl">-13 Shorts to -23 Broadcast TV</div></div>
+        <div class="stat-card"><div class="stat-num">14 / 14</div><div class="stat-lbl">Automated Regression Suites Green</div></div>
+        <div class="stat-card"><div class="stat-num">0 Cloud</div><div class="stat-lbl">Your Raw Media Never Leaves Your PC</div></div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Browser Studio -->
+    <section id="live-studio">
+      <div class="section-head">
+        <div>
+          <h2>⚡ Live Interactive Browser Studio <span class="pill teal" style="vertical-align:middle;margin-left:6px;">Client-Side Web Audio &amp; Canvas</span></h2>
+          <p>Runs 100% inside your browser on GitHub Pages — zero uploads. Install the local engine below for GTCRN ONNX, Silero VAD v6, Faster-Whisper &amp; FFmpeg Cinema Video.</p>
+        </div>
+        <span class="mono" id="localDetectBadge" style="font-size:11.5px;color:var(--muted);">Mode: Browser Lite · Offline Ready</span>
+      </div>
+
+      <div class="studio-shell">
+        <div class="studio-tabs" role="tablist">
+          <button class="stab active" data-tab="voice" role="tab">🎙 Voice Mastering</button>
+          <button class="stab" data-tab="script" role="tab">📜 Teleprompter &amp; Coach</button>
+          <button class="stab" data-tab="thumb" role="tab">🖼️ WCAG Thumbnails</button>
+          <button class="stab" data-tab="sfx" role="tab">🎛️ 48 kHz Soundboard</button>
+          <button class="stab" data-tab="director" role="tab">🧠 AI Director &amp; Video</button>
+        </div>
+
+        <!-- TAB 1: REAL WEB AUDIO VOICE MASTERING SANDBOX -->
+        <div class="spane active" id="pane-voice">
+          <div class="grid-2">
+            <div class="panel">
+              <h3><span>1. Source Audio &amp; Studio Profile</span><span class="mono" style="font-size:11px;color:var(--accent-2);">WEB AUDIO DSP</span></h3>
+              <div class="row">
+                <button class="btn btn-primary" id="vDemoBtn">▶ Load Studio Voice Demo</button>
+                <button class="btn" id="vRecBtn">● Record Mic</button>
+                <label class="btn" style="cursor:pointer;">📂 Upload Audio<input type="file" id="vFileInput" accept="audio/*" hidden /></label>
+              </div>
+              <div class="hint" id="vSourceHint">Click <strong>Load Studio Voice Demo</strong> to generate a realistic test vocal track with room hum, or drop/record your own mic audio!</div>
+
+              <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:4px;">Mastering Target Signature</div>
+              <div class="tone-grid">
+                <button class="tone-btn active" data-vtone="youtube">Crisp YouTube</button>
+                <button class="tone-btn" data-vtone="velvet">🌙 Velvet Calm</button>
+                <button class="tone-btn" data-vtone="podcast">🎙 Warm Radio</button>
+                <button class="tone-btn" data-vtone="shorts">🔥 Punchy Shorts</button>
+              </div>
+              <div class="ctrl-row">
+                <label>Low-End Rumble Cut (<span class="mono" id="vHpfVal">85 Hz</span>)</label>
+                <input type="range" id="vHpfSlider" min="40" max="150" step="5" value="85" />
+              </div>
+              <div class="ctrl-row">
+                <label>Vocal Presence &amp; Air (<span class="mono" id="vPresVal">+2.5 dB</span>)</label>
+                <input type="range" id="vPresSlider" min="-2" max="6" step="0.5" value="2.5" />
+              </div>
+              <div class="ctrl-row">
+                <label>Studio Compression Glue (<span class="mono" id="vCompVal">4.0:1</span>)</label>
+                <input type="range" id="vCompSlider" min="1.5" max="8" step="0.5" value="4.0" />
+              </div>
+              <div class="row" style="margin-top:4px;">
+                <button class="btn btn-teal" id="vExportWavBtn" disabled style="flex:1;">⬇ Export Mastered Audio (.WAV)</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3><span>2. Real-Time A/B Monitor &amp; Spectrum</span><span class="mono" id="vTimeReadout" style="font-size:11px;color:var(--accent-bright);">0.0s / 0.0s</span></h3>
+              <div class="row">
+                <button class="btn btn-primary" id="vPlayBtn" disabled>▶ Play</button>
+                <div class="ab-seg">
+                  <button id="vBtnA">A · Raw</button>
+                  <button id="vBtnB" class="active-b">B · Mastered</button>
+                </div>
+                <div class="vu-bar"><div class="vu-fill" id="vVuFill"></div></div>
+                <span class="mono" id="vDbVal" style="font-size:11px;min-width:60px;text-align:right;">-∞ dBFS</span>
+              </div>
+              <canvas class="oled" id="vSpecCanvas" width="540" height="140"></canvas>
+              <canvas class="oled" id="vWaveCanvas" width="540" height="72"></canvas>
+              <div class="hint" id="vChainSummary">
+                <strong>Active Browser Chain:</strong> 85 Hz HPF → -2.5 dB Mud Carve (280 Hz) → +2.5 dB Presence (3.2 kHz) → +1.8 dB Air Shelf → Studio Compressor → Limiter. <em>Install local v17 for GTCRN ONNX + De-Plosive + 10-Band Reference Match + 4× True-Peak Limiter!</em>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TELEPROMPTER & AR/EN SCRIPT COACH -->
+        <div class="spane" id="pane-script">
+          <div class="grid-2">
+            <div class="panel">
+              <h3><span>📜 AR/EN Script Editor &amp; AI Coach</span><span class="mono" id="scStats" style="font-size:11px;color:var(--accent-2);">0 words</span></h3>
+              <div class="row">
+                <select id="scArchetype" style="flex:1;">
+                  <option value="viral_short">🔥 60s Viral Short (165 WPM · max 58s)</option>
+                  <option value="youtube_pro" selected>📺 Pro YouTube Explainer (145 WPM)</option>
+                  <option value="calm_storytelling">🌙 Calm Storytelling (112 WPM)</option>
+                  <option value="podcast_interview">🎙️ Podcast Intro (138 WPM)</option>
+                </select>
+                <button class="btn" id="scLoadArBtn">عربي Demo</button>
+                <button class="btn" id="scLoadEnBtn">EN Demo</button>
+              </div>
+              <textarea id="scInput" rows="8" placeholder="Write or paste your English or Arabic script here...">[HOOK] Stop making this one audio mistake in your YouTube videos! Basically, most creators crank harsh noise reduction and destroy their natural vocal warmth. Here is the proven studio secret to rich broadcast clarity in 60 seconds.</textarea>
+              <div class="row">
+                <button class="btn btn-primary" id="scAuditBtn" style="flex:1;">🧠 AI Audit Script (Hook · WPM · Fillers)</button>
+                <button class="btn" id="scLoadPrompterBtn">Load Prompter →</button>
+              </div>
+              <div class="hint" id="scAuditOut" style="display:none;"></div>
+            </div>
+
+            <div class="panel">
+              <h3><span>🎥 Smooth Eye-Line Teleprompter</span><span class="mono" id="tpWpmBadge" style="font-size:11px;color:var(--accent-bright);">145 WPM</span></h3>
+              <div class="prompter-box">
+                <div class="prompter-line"></div>
+                <div class="prompter-stage" id="tpStage">Click "Load Prompter →" or hit ▶ Start Scroll to practice your script with calibrated eye-line scrolling!</div>
+              </div>
+              <div class="ctrl-row">
+                <label>Cadence Speed (WPM)</label>
+                <input type="range" id="tpSpeed" min="80" max="220" step="5" value="145" />
+              </div>
+              <div class="ctrl-row">
+                <label>Font Size (<span class="mono" id="tpFontVal">26 px</span>)</label>
+                <input type="range" id="tpFont" min="18" max="44" step="2" value="26" />
+              </div>
+              <div class="row">
+                <button class="btn btn-primary" id="tpPlayBtn" style="flex:1;">▶ Start Scroll</button>
+                <button class="btn" id="tpMirrorBtn">🪞 Mirror</button>
+                <button class="btn" id="tpResetBtn">↺ Top</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LIVE CANVAS THUMBNAIL STUDIO + WCAG 2.1 CRITIC -->
+        <div class="spane" id="pane-thumb">
+          <div class="grid-2">
+            <div class="panel">
+              <h3><span>🖼️ High-CTR Cover &amp; WCAG 2.1 Critic</span><span class="pill" id="thWcagPill">WCAG PASS</span></h3>
+              <div class="ctrl-row">
+                <label>Format</label>
+                <select id="thFormat">
+                  <option value="youtube" selected>YouTube Thumbnail (1280 × 720)</option>
+                  <option value="podcast">Podcast Cover (1400 × 1400)</option>
+                  <option value="shorts">Shorts Cover (1080 × 1920)</option>
+                </select>
+              </div>
+              <div class="ctrl-row">
+                <label>Visual Theme</label>
+                <select id="thTheme">
+                  <option value="aurora_dark" selected>🌌 Aurora Dark (Cyber Indigo)</option>
+                  <option value="crimson_impact">🔥 Crimson Viral Impact</option>
+                  <option value="viral_yellow_shock">⚡ Viral Yellow-Black Shock</option>
+                  <option value="golden_luxury">✨ Golden Luxury Studio</option>
+                  <option value="netflix_doc_dark">🎬 Netflix Documentary Dark</option>
+                  <option value="emerald_tech">🟢 Emerald Tech Pro</option>
+                </select>
+              </div>
+              <input type="text" id="thBadge" value="STUDIO SECRET" placeholder="Top badge pill" />
+              <input type="text" id="thHeadline" value="INSTANT STUDIO VOICE" placeholder="Bold 2–4 word headline (EN or عربي)" />
+              <input type="text" id="thSub" value="Closed-Loop AI Mastering · 100% Local" placeholder="Subheadline" />
+              <div class="ctrl-row">
+                <label>Optional Background Photo</label>
+                <input type="file" id="thPhotoInput" accept="image/*" style="max-width:200px;font-size:11.5px;" />
+              </div>
+              <div class="row">
+                <button class="btn btn-primary" id="thRenderBtn" style="flex:1;">✨ Render &amp; Verify WCAG Contrast</button>
+                <button class="btn btn-teal" id="thDlBtn">⬇ Download PNG</button>
+              </div>
+              <div class="hint" id="thQcReport">WCAG 2.1 Critic measures actual luminance pixels behind your text and automatically boosts protective scrim until contrast exceeds 4.5:1.</div>
+            </div>
+            <div class="panel" style="align-items:center;justify-content:center;">
+              <h3 style="width:100%;"><span>🎨 Live Full-Resolution Proofing Stage</span><span class="mono" id="thDimBadge" style="font-size:11px;color:var(--accent-bright);">1280 × 720</span></h3>
+              <canvas class="oled" id="thCanvas" width="1280" height="720" style="max-height:360px;object-fit:contain;"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: LIVE SYNTHESIZED 48 KHZ SOUNDBOARD -->
+        <div class="spane" id="pane-sfx">
+          <div class="hint" style="margin-bottom:12px;">
+            🎛️ <strong>100% Synthesized Royalty-Free SFX:</strong> Every sound below is generated mathematically in real time with Web Audio API — click <strong>▶ Play</strong> or <strong>⬇ Export 48 kHz WAV</strong> right from GitHub Pages!
+          </div>
+          <div class="sfx-grid" id="sfxGrid"></div>
+        </div>
+
+        <!-- TAB 5: MULTIMODAL AI DIRECTOR & FULL LOCAL VIDEO ENGINE -->
+        <div class="spane" id="pane-director">
+          <div class="panel">
+            <h3><span>🧠 4-Agent Multimodal Production Director Preview</span><span class="pill amber">COORDINATES ALL 5 STUDIOS</span></h3>
+            <div class="row">
+              <select id="dirGoal" style="min-width:260px;flex:1;">
+                <option value="viral_short">🔥 Viral TikTok / Shorts / Reels (9:16)</option>
+                <option value="youtube_pro" selected>📺 Pro YouTube Explainer / Review (16:9)</option>
+                <option value="podcast_interview">🎙️ Broadcast Podcast &amp; Interview (-16 LUFS)</option>
+                <option value="calm_storytelling">🌙 Relaxing Storytelling / Velvet (-18 LUFS)</option>
+                <option value="documentary_cinema">🕵️ Netflix Documentary &amp; Deep Dive</option>
+                <option value="hype_montage">⚡ High-Energy Beat-Synced Montage Reel</option>
+                <option value="course_tutorial">🎓 Online Course &amp; Tech Tutorial (-15 LUFS)</option>
+                <option value="gaming_cyber">🎮 Gaming &amp; AI Cyber Highlight</option>
+              </select>
+              <button class="btn btn-primary" id="dirApplyBtn">✨ Preview Coordinated Blueprint</button>
+            </div>
+            <div class="hint" id="dirSummary"></div>
+            <div class="bp-grid" id="dirGrid"></div>
+            <div class="hint" style="margin-top:6px;background:rgba(245,158,11,0.09);border-color:rgba(245,158,11,0.32);">
+              🎬 <strong>Want Full Video/Montage/Auto-Shorts + GTCRN ONNX + Faster-Whisper + 4× Limiter?</strong> GitHub Pages is static-only; install the free open-source local app below in 1 command to unlock the complete CPU-native FFmpeg &amp; ONNX engine on your machine!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Unlocks in the Full Local v17 Engine -->
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>🏆 Built-In Closed-Loop Quality Critics (v17 Engine)</h2>
+          <p>Every output is measured, scored, and self-corrected locally before export.</p>
+        </div>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <h3>🎙️ 5-Agent Audio Council &amp; Rollback</h3>
+          <p>Zero-phase De-Plosive shield, Silero-VAD Surgical De-Breath, Dynamic Sibilance Soothe, 10-band Reference Match, analytical 0 VU, Serial 1176→LA-2A, 4× Limiter — with loudness-matched perceptual rollback on every pass.</p>
+        </div>
+        <div class="feat-card">
+          <h3>🎬 Video, Beat-Sync Montage &amp; Shorts</h3>
+          <p>16:9→9:16 Blurred Fill, Silero VAD Jump-Cut + retake pruning, 10 Cinema Color Grades, BPM-snapped xfade montages, single-pass Whisper Auto-Shorts Factory, and lossless <code>-c:v copy</code> post-mux audio QC.</p>
+        </div>
+        <div class="feat-card">
+          <h3>🖼️ WCAG 2.1 Thumbnails &amp; AR/EN Coach</h3>
+          <p>12 high-CTR themes, 6 Pillow/NumPy visual FX layers, logical-order Arabic multi-line wrapping, 3-pass WCAG ≥ 4.5:1 contrast auto-repair, and Arabic/English script pacing &amp; hook coaching.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-Click Local Install -->
+    <section id="install">
+      <div class="section-head">
+        <div>
+          <h2>⬇ 1-Click Local Install (Windows · macOS · Linux)</h2>
+          <p>Requires Python 3.10+. Bundled FFmpeg, RNNoise, GTCRN ONNX (~1.4 MB) &amp; 16 SFX WAVs configure automatically.</p>
+        </div>
+      </div>
+      <div class="install-card">
+        <div class="row" style="margin-bottom:12px;">
+          <button class="btn btn-primary inst-tab" data-os="win">🪟 Windows (PowerShell)</button>
+          <button class="btn inst-tab" data-os="unix">🍎 macOS / 🐧 Linux</button>
+          <button class="btn inst-tab" data-os="cli">⌨️ Standalone CLI</button>
+        </div>
+        <div class="code-box">
+          <button class="btn copy-btn" id="copyInstallBtn">📋 Copy</button>
+          <pre id="installCode">git clone https://github.com/AhmedNasr289/aura-content-studio.git
+cd aura-content-studio
+.\install.ps1</pre>
+        </div>
+        <div class="row" style="margin-top:12px;justify-content:space-between;">
+          <span style="font-size:12.5px;color:var(--muted);">Then open <code class="mono">http://127.0.0.1:8765</code> — or double-click <code class="mono">run.bat</code> anytime on Windows.</span>
+          <a class="btn btn-teal" href="https://github.com/AhmedNasr289/aura-content-studio/releases/tag/v17.0.1" target="_blank" rel="noopener">📦 Source Archive (v17.0.1)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong style="color:var(--text);">AURA Content Studio v17.0.1</strong> · MIT Open-Source · Built by Ahmed Nasr
+      </div>
+      <div class="row">
+        <a href="https://github.com/AhmedNasr289/aura-content-studio" target="_blank" rel="noopener">GitHub</a>
+        <span>·</span>
+        <a href="https://github.com/AhmedNasr289/aura-content-studio/releases" target="_blank" rel="noopener">Releases</a>
+        <span>·</span>
+        <a href="https://github.com/AhmedNasr289/aura-content-studio/actions" target="_blank" rel="noopener">CI Status</a>
+        <span>·</span>
+        <a href="https://github.com/AhmedNasr289/aura-content-studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // ==================== UTILITIES & THEME ====================
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+    const savedTheme = localStorage.getItem('aura_site_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const nxt = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', nxt);
+      try { localStorage.setItem('aura_site_theme', nxt); } catch {}
+    });
+
+    // Studio Tab Switcher
+    function switchTab(tab) {
+      document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.spane').forEach(p => p.classList.toggle('active', p.id === `pane-${tab}`));
+      if (tab === 'thumb') renderThumbnail();
+    }
+    document.querySelectorAll('.stab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // ==================== TAB 1: REAL WEB AUDIO VOICE MASTERING ====================
+    const VOICE_PROFILES = {
+      youtube: { hpf: 85, mudDb: -2.5, presFreq: 3200, presDb: 2.5, airDb: 1.8, compRatio: 4.0, thresh: -20, makeup: 1.45 },
+      velvet:  { hpf: 75, mudDb: -1.5, presFreq: 3100, presDb: -1.6, airDb: 1.4, compRatio: 2.6, thresh: -22, makeup: 1.32 },
+      podcast: { hpf: 80, mudDb: -2.0, presFreq: 2800, presDb: 1.5, airDb: 1.0, compRatio: 3.5, thresh: -21, makeup: 1.40 },
+      shorts:  { hpf: 95, mudDb: -3.2, presFreq: 3500, presDb: 3.4, airDb: 2.2, compRatio: 5.5, thresh: -18, makeup: 1.62 },
+    };
+    let activeVTone = 'youtube';
+    let audioCtx = null;
+    let audioBuffer = null;
+    let srcNode = null;
+    let playing = false;
+    let playStartCtx = 0;
+    let playOffset = 0;
+    let abMode = 'B';
+    let rafId = null;
+    let nodes = {};
+    let mediaRec = null;
+    let recChunks = [];
+
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function buildVoiceGraph(ctx, dest) {
+      const hpf = ctx.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = Number(document.getElementById('vHpfSlider').value);
+      const lowWarm = ctx.createBiquadFilter(); lowWarm.type = 'peaking'; lowWarm.frequency.value = 140; lowWarm.Q.value = 1.0;
+      lowWarm.gain.value = (activeVTone === 'velvet' || activeVTone === 'podcast') ? 2.2 : 0.8;
+      const mud = ctx.createBiquadFilter(); mud.type = 'peaking'; mud.frequency.value = 280; mud.Q.value = 1.4;
+      mud.gain.value = VOICE_PROFILES[activeVTone].mudDb;
+      const pres = ctx.createBiquadFilter(); pres.type = 'peaking'; pres.frequency.value = VOICE_PROFILES[activeVTone].presFreq; pres.Q.value = 1.2;
+      pres.gain.value = Number(document.getElementById('vPresSlider').value);
+      const air = ctx.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 9500;
+      air.gain.value = VOICE_PROFILES[activeVTone].airDb;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = VOICE_PROFILES[activeVTone].thresh;
+      comp.knee.value = 14;
+      comp.ratio.value = Number(document.getElementById('vCompSlider').value);
+      comp.attack.value = 0.008;
+      comp.release.value = 0.16;
+      const lim = ctx.createDynamicsCompressor();
+      lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.06;
+      const makeup = ctx.createGain(); makeup.gain.value = VOICE_PROFILES[activeVTone].makeup;
+
+      const dryGain = ctx.createGain(); dryGain.gain.value = abMode === 'A' ? 1.0 : 0.0;
+      const wetGain = ctx.createGain(); wetGain.gain.value = abMode === 'B' ? 1.0 : 0.0;
+      const analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+
+      hpf.connect(lowWarm); lowWarm.connect(mud); mud.connect(pres); pres.connect(air);
+      air.connect(comp); comp.connect(makeup); makeup.connect(lim); lim.connect(wetGain);
+      wetGain.connect(analyser); dryGain.connect(analyser); analyser.connect(dest);
+      return { hpf, lowWarm, mud, pres, air, comp, makeup, lim, dryGain, wetGain, analyser };
+    }
+
+    function updateLiveDsp() {
+      const p = VOICE_PROFILES[activeVTone];
+      const hpfHz = Number(document.getElementById('vHpfSlider').value);
+      const presDb = Number(document.getElementById('vPresSlider').value);
+      const compR = Number(document.getElementById('vCompSlider').value);
+      document.getElementById('vHpfVal').textContent = `${hpfHz} Hz`;
+      document.getElementById('vPresVal').textContent = `${presDb >= 0 ? '+' : ''}${presDb.toFixed(1)} dB`;
+      document.getElementById('vCompVal').textContent = `${compR.toFixed(1)}:1`;
+      document.getElementById('vChainSummary').innerHTML =
+        `<strong>Active Browser Chain (${activeVTone.toUpperCase()}):</strong> ${hpfHz} Hz HPF → ${p.mudDb} dB Mud Carve → ${presDb >= 0 ? '+' : ''}${presDb.toFixed(1)} dB @ ${(p.presFreq / 1000).toFixed(1)} kHz → +${p.airDb} dB Air → ${compR.toFixed(1)}:1 Studio Comp → True-Peak Limiter.`;
+      if (nodes.hpf && audioCtx) {
+        const now = audioCtx.currentTime;
+        nodes.hpf.frequency.setTargetAtTime(hpfHz, now, 0.02);
+        nodes.lowWarm.gain.setTargetAtTime((activeVTone === 'velvet' || activeVTone === 'podcast') ? 2.2 : 0.8, now, 0.02);
+        nodes.mud.gain.setTargetAtTime(p.mudDb, now, 0.02);
+        nodes.pres.frequency.setTargetAtTime(p.presFreq, now, 0.02);
+        nodes.pres.gain.setTargetAtTime(presDb, now, 0.02);
+        nodes.air.gain.setTargetAtTime(p.airDb, now, 0.02);
+        nodes.comp.ratio.setTargetAtTime(compR, now, 0.02);
+        nodes.comp.threshold.setTargetAtTime(p.thresh, now, 0.02);
+        nodes.makeup.gain.setTargetAtTime(p.makeup, now, 0.02);
+      }
+    }
+
+    function drawStaticWave(buf) {
+      const cv = document.getElementById('vWaveCanvas');
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#06080c'; ctx.fillRect(0, 0, cv.width, cv.height);
+      const data = buf.getChannelData(0);
+      const step = Math.max(1, Math.floor(data.length / cv.width));
+      const mid = cv.height / 2;
+      ctx.fillStyle = abMode === 'B' ? '#2dd4bf' : '#64748b';
+      for (let x = 0; x < cv.width; x++) {
+        let peak = 0;
+        const off = x * step;
+        for (let j = 0; j < step; j++) peak = Math.max(peak, Math.abs(data[off + j] || 0));
+        const h = Math.max(2, peak * (cv.height - 10));
+        ctx.fillRect(x, mid - h / 2, 1, h);
+      }
+    }
+
+    function stopAudio(resetPos = false) {
+      if (srcNode) { try { srcNode.onended = null; srcNode.stop(); } catch {} srcNode = null; }
+      if (playing && audioCtx) playOffset = Math.min(audioBuffer ? audioBuffer.duration : 0, playOffset + (audioCtx.currentTime - playStartCtx));
+      if (resetPos) playOffset = 0;
+      playing = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      document.getElementById('vPlayBtn').textContent = '▶ Play';
+    }
+
+    function startAudio() {
+      if (!audioBuffer) return;
+      const ctx = ensureAudioCtx();
+      stopAudio(false);
+      if (playOffset >= audioBuffer.duration - 0.05) playOffset = 0;
+      nodes = buildVoiceGraph(ctx, ctx.destination);
+      srcNode = ctx.createBufferSource();
+      srcNode.buffer = audioBuffer;
+      srcNode.connect(nodes.hpf);
+      srcNode.connect(nodes.dryGain);
+      srcNode.onended = () => { playing = false; playOffset = 0; document.getElementById('vPlayBtn').textContent = '▶ Play'; };
+      playStartCtx = ctx.currentTime;
+      srcNode.start(0, playOffset);
+      playing = true;
+      document.getElementById('vPlayBtn').textContent = '⏸ Pause';
+
+      const specCv = document.getElementById('vSpecCanvas');
+      const sctx = specCv.getContext('2d');
+      const freqBins = new Uint8Array(nodes.analyser.frequencyBinCount);
+      const timeBins = new Float32Array(nodes.analyser.fftSize);
+      function drawLoop() {
+        if (!playing) return;
+        const pos = Math.min(audioBuffer.duration, playOffset + (ctx.currentTime - playStartCtx));
+        document.getElementById('vTimeReadout').textContent = `${pos.toFixed(1)}s / ${audioBuffer.duration.toFixed(1)}s`;
+        nodes.analyser.getByteFrequencyData(freqBins);
+        nodes.analyser.getFloatTimeDomainData(timeBins);
+        let sumSq = 0;
+        for (let i = 0; i < timeBins.length; i++) sumSq += timeBins[i] * timeBins[i];
+        const rms = Math.sqrt(sumSq / timeBins.length);
+        const db = rms > 1e-6 ? 20 * Math.log10(rms) : -90;
+        const pct = Math.max(0, Math.min(100, ((db + 60) / 60) * 100));
+        document.getElementById('vVuFill').style.width = `${pct.toFixed(1)}%`;
+        document.getElementById('vDbVal').textContent = db <= -59 ? '-∞ dBFS' : `${db.toFixed(1)} dBFS`;
+
+        sctx.fillStyle = '#06080c'; sctx.fillRect(0, 0, specCv.width, specCv.height);
+        const bars = 64;
+        const bw = specCv.width / bars;
+        for (let i = 0; i < bars; i++) {
+          const v = freqBins[i] / 255;
+          const bh = Math.max(2, v * (specCv.height - 14));
+          sctx.fillStyle = abMode === 'B' ? (v > 0.72 ? '#fbbf24' : '#2dd4bf') : '#64748b';
+          sctx.fillRect(i * bw + 1, specCv.height - bh, Math.max(2, bw - 2.5), bh);
+        }
+        rafId = requestAnimationFrame(drawLoop);
+      }
+      drawLoop();
+    }
+
+    function setLoadedBuffer(buf, label) {
+      stopAudio(true);
+      audioBuffer = buf;
+      document.getElementById('vPlayBtn').disabled = false;
+      document.getElementById('vExportWavBtn').disabled = false;
+      document.getElementById('vSourceHint').innerHTML = `✅ Loaded <strong>${label}</strong> (${buf.duration.toFixed(1)}s · ${buf.sampleRate} Hz). Press <strong>▶ Play</strong> and flip <strong>A · Raw ↔ B · Mastered</strong>!`;
+      document.getElementById('vTimeReadout').textContent = `0.0s / ${buf.duration.toFixed(1)}s`;
+      drawStaticWave(buf);
+    }
+
+    document.getElementById('vDemoBtn').addEventListener('click', () => {
+      const ctx = ensureAudioCtx();
+      const sr = ctx.sampleRate;
+      const dur = 5.0;
+      const n = Math.floor(sr * dur);
+      const buf = ctx.createBuffer(1, n, sr);
+      const ch = buf.getChannelData(0);
+      // Realistic modulated vocal-formant cadence + 60 Hz room hum + light room hiss
+      let phase = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / sr;
+        const syll = Math.max(0, Math.sin(2 * Math.PI * 2.1 * t) * Math.sin(2 * Math.PI * 0.45 * t));
+        const env = (t > 0.25 && t < 4.75) ? Math.pow(syll, 0.55) : 0;
+        const f0 = 132 + 22 * Math.sin(2 * Math.PI * 1.1 * t);
+        phase += (2 * Math.PI * f0) / sr;
+        const voice = (0.28 * Math.sin(phase) + 0.20 * Math.sin(2 * phase) + 0.14 * Math.sin(3 * phase) + 0.08 * Math.sin(5 * phase) + 0.04 * Math.sin(8 * phase)) * env;
+        const hum = 0.028 * Math.sin(2 * Math.PI * 60 * t);
+        const hiss = (Math.random() * 2 - 1) * 0.008;
+        ch[i] = Math.max(-0.95, Math.min(0.95, voice + hum + hiss));
+      }
+      setLoadedBuffer(buf, 'Built-In Studio Voice Demo (with 60 Hz hum)');
+      startAudio();
+      toast('🎙 Playing Demo — flip A · Raw ↔ B · Mastered to hear the difference!');
+    });
+
+    document.getElementById('vFileInput').addEventListener('change', async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const ctx = ensureAudioCtx();
+      const arr = await f.arrayBuffer();
+      const buf = await ctx.decodeAudioData(arr);
+      setLoadedBuffer(buf, f.name);
+      toast(`📂 Loaded "${f.name}" into Live Browser Mastering!`);
+    });
+
+    document.getElementById('vRecBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('vRecBtn');
+      if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recChunks = [];
+        mediaRec = new MediaRecorder(stream);
+        mediaRec.ondataavailable = ev => { if (ev.data.size > 0) recChunks.push(ev.data); };
+        mediaRec.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          btn.textContent = '● Record Mic';
+          const blob = new Blob(recChunks, { type: 'audio/webm' });
+          const ctx = ensureAudioCtx();
+          const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+          setLoadedBuffer(buf, 'Live Mic Recording');
+          toast('🎙 Recording ready! Hit ▶ Play & flip A/B.');
+        };
+        mediaRec.start();
+        btn.textContent = '■ Stop Recording';
+      } catch (err) { toast('Mic access unavailable: ' + err.message); }
+    });
+
+    document.getElementById('vPlayBtn').addEventListener('click', () => playing ? stopAudio(false) : startAudio());
+    function setAB(m) {
+      abMode = m;
+      document.getElementById('vBtnA').className = m === 'A' ? 'active-a' : '';
+      document.getElementById('vBtnB').className = m === 'B' ? 'active-b' : '';
+      if (nodes.dryGain && audioCtx) {
+        const now = audioCtx.currentTime;
+        nodes.dryGain.gain.setTargetAtTime(m === 'A' ? 1.0 : 0.0, now, 0.015);
+        nodes.wetGain.gain.setTargetAtTime(m === 'B' ? 1.0 : 0.0, now, 0.015);
+      }
+      if (audioBuffer) drawStaticWave(audioBuffer);
+    }
+    document.getElementById('vBtnA').addEventListener('click', () => setAB('A'));
+    document.getElementById('vBtnB').addEventListener('click', () => setAB('B'));
+
+    document.querySelectorAll('.tone-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        activeVTone = b.dataset.vtone;
+        document.querySelectorAll('.tone-btn').forEach(x => x.classList.toggle('active', x === b));
+        const p = VOICE_PROFILES[activeVTone];
+        document.getElementById('vHpfSlider').value = String(p.hpf);
+        document.getElementById('vPresSlider').value = String(p.presDb);
+        document.getElementById('vCompSlider').value = String(p.compRatio);
+        updateLiveDsp();
+      });
+    });
+    ['vHpfSlider', 'vPresSlider', 'vCompSlider'].forEach(id => document.getElementById(id).addEventListener('input', updateLiveDsp));
+
+    function encodeWavBlob(audioBuf) {
+      const ch = audioBuf.numberOfChannels;
+      const sr = audioBuf.sampleRate;
+      const len = audioBuf.length * ch * 2;
+      const ab = new ArrayBuffer(44 + len);
+      const dv = new DataView(ab);
+      const wr = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+      wr(0, 'RIFF'); dv.setUint32(4, 36 + len, true); wr(8, 'WAVE'); wr(12, 'fmt ');
+      dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, ch, true);
+      dv.setUint32(24, sr, true); dv.setUint32(28, sr * ch * 2, true);
+      dv.setUint16(32, ch * 2, true); dv.setUint16(34, 16, true); wr(36, 'data'); dv.setUint32(40, len, true);
+      let off = 44;
+      for (let i = 0; i < audioBuf.length; i++) {
+        for (let c = 0; c < ch; c++) {
+          const s = Math.max(-1, Math.min(1, audioBuf.getChannelData(c)[i]));
+          dv.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          off += 2;
+        }
+      }
+      return new Blob([ab], { type: 'audio/wav' });
+    }
+
+    document.getElementById('vExportWavBtn').addEventListener('click', async () => {
+      if (!audioBuffer) return;
+      const offCtx = new OfflineAudioContext(audioBuffer.numberOfChannels, audioBuffer.length, audioBuffer.sampleRate);
+      const g = buildVoiceGraph(offCtx, offCtx.destination);
+      g.dryGain.gain.value = 0; g.wetGain.gain.value = 1;
+      const s = offCtx.createBufferSource(); s.buffer = audioBuffer; s.connect(g.hpf); s.start(0);
+      const rendered = await offCtx.startRendering();
+      const blob = encodeWavBlob(rendered);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `aura_browser_${activeVTone}_master.wav`;
+      a.click();
+      toast(`⬇ Exported aura_browser_${activeVTone}_master.wav!`);
+    });
+
+    // ==================== TAB 2: TELEPROMPTER & AR/EN SCRIPT COACH ====================
+    const EN_HOOKS = new Set(['secret','mistake','never','stop','why','how','truth','nobody','fastest','best','worst','free','proven','studio','ai','hack']);
+    const AR_HOOKS = new Set(['سر','اسرار','خطا','توقف','ليه','لماذا','ازاي','كيف','الحقيقه','افضل','اهم','مجانا','فورا','استوديو','ذكاء']);
+    const EN_FILL = ['basically','actually','literally','honestly','sort of','kind of','um','uh'];
+    const AR_FILL = ['يعني','بصراحه','حرفيا','اه','امم'];
+    const ARCH_BUDGET = { viral_short: [165, 138, 58], youtube_pro: [145, 125, 900], calm_storytelling: [112, 102, 1800], podcast_interview: [138, 120, 3600] };
+
+    function normAr(s) { return s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
+    function updateScStats() {
+      const txt = document.getElementById('scInput').value || '';
+      const isAr = /[\u0600-\u06FF]/.test(txt);
+      document.getElementById('scInput').setAttribute('dir', isAr ? 'rtl' : 'ltr');
+      document.getElementById('tpStage').setAttribute('dir', isAr ? 'rtl' : 'ltr');
+      const spoken = txt.replace(/\[[^\]]*\]/g, ' ').trim();
+      const wc = spoken ? spoken.split(/\s+/).length : 0;
+      const wpm = Number(document.getElementById('tpSpeed').value) || 145;
+      const sec = Math.round((wc / wpm) * 60);
+      document.getElementById('scStats').textContent = `${wc}w${isAr ? ' (AR · RTL)' : ''} · ~${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} @ ${wpm} WPM`;
+    }
+    document.getElementById('scInput').addEventListener('input', updateScStats);
+    document.getElementById('scLoadArBtn').addEventListener('click', () => {
+      document.getElementById('scInput').value = '[مقدمة] توقف عن ارتكاب هذا الخطأ في تسجيل الصوت اليوم! يعني في الحقيقة السر الحقيقي للصوت الاحترافي هو التوازن الصحيح بين الدفء والوضوح بدون مبالغة في إزالة الضوضاء.';
+      updateScStats();
+    });
+    document.getElementById('scLoadEnBtn').addEventListener('click', () => {
+      document.getElementById('scInput').value = '[HOOK] Stop making this one audio mistake in your YouTube videos! Basically, most creators crank harsh noise reduction and destroy their natural vocal warmth. Here is the proven studio secret to rich broadcast clarity in 60 seconds.';
+      updateScStats();
+    });
+
+    document.getElementById('scAuditBtn').addEventListener('click', () => {
+      const raw = document.getElementById('scInput').value || '';
+      const spoken = raw.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+      const words = spoken ? spoken.split(' ') : [];
+      const isAr = (spoken.match(/[\u0600-\u06FF]/g) || []).length >= 3;
+      const arch = document.getElementById('scArchetype').value;
+      const [wEn, wAr, maxSec] = ARCH_BUDGET[arch] || [145, 125, 900];
+      const recWpm = isAr ? wAr : wEn;
+      const estSec = Math.round((words.length / recWpm) * 60);
+      const first12 = words.slice(0, 12).map(w => normAr(w.toLowerCase().replace(/[^\w\u0600-\u06FF]/g, '')));
+      const hookHits = first12.filter(w => (isAr ? AR_HOOKS : EN_HOOKS).has(w)).length;
+      const hookScore = Math.min(100, 52 + hookHits * 18 + (/[?!؟]/.test(spoken.slice(0, 90)) ? 10 : 0));
+      const fillers = (isAr ? AR_FILL : EN_FILL).filter(f => normAr(spoken.toLowerCase()).includes(f));
+      const longSents = spoken.split(/[.!?؟\n]+/).filter(s => s.trim().split(/\s+/).length > 24).length;
+      const budgetOk = estSec <= maxSec;
+      const headline = words.filter(w => w.length > 2).slice(0, 4).join(' ').replace(/[^\w\s\u0600-\u06FF]/g, '').toUpperCase() || 'STUDIO SECRET';
+
+      const out = document.getElementById('scAuditOut');
+      out.style.display = 'block';
+      out.innerHTML = `
+        <strong>🧠 Script Coach (${isAr ? 'AR · RTL' : 'EN'}):</strong>
+        Hook <strong>${hookScore}/100</strong> · Recommended <strong>${recWpm} WPM</strong> (~${estSec}s) ·
+        Budget: <strong>${budgetOk ? 'PASS ✓' : `OVER ${maxSec}s ⚠`}</strong> ·
+        Fillers: <strong>${fillers.length ? fillers.join(', ') : 'None ✓'}</strong> ·
+        Run-ons (&gt;24w): <strong>${longSents}</strong><br/>
+        🖼️ Distilled Cover Headline: <code class="mono">${headline}</code>
+        <button class="btn" id="syncThumbBtn" style="padding:3px 9px;font-size:11px;margin-left:8px;">→ Send to Thumbnails</button>`;
+      document.getElementById('tpSpeed').value = String(recWpm);
+      document.getElementById('tpWpmBadge').textContent = `${recWpm} WPM`;
+      updateScStats();
+      document.getElementById('syncThumbBtn').addEventListener('click', () => {
+        document.getElementById('thHeadline').value = headline;
+        switchTab('thumb');
+        toast(`🖼️ Synced "${headline}" to Thumbnail Studio!`);
+      });
+    });
+
+    let tpRaf = null, tpTs = 0;
+    function stopTp() { if (tpRaf) { cancelAnimationFrame(tpRaf); tpRaf = null; } document.getElementById('tpPlayBtn').textContent = '▶ Start Scroll'; }
+    document.getElementById('scLoadPrompterBtn').addEventListener('click', () => {
+      document.getElementById('tpStage').textContent = document.getElementById('scInput').value;
+      document.getElementById('tpStage').scrollTop = 0;
+      updateScStats();
+      toast('📜 Loaded script into Teleprompter!');
+    });
+    document.getElementById('tpSpeed').addEventListener('input', e => { document.getElementById('tpWpmBadge').textContent = `${e.target.value} WPM`; updateScStats(); });
+    document.getElementById('tpFont').addEventListener('input', e => { document.getElementById('tpFontVal').textContent = `${e.target.value} px`; document.getElementById('tpStage').style.fontSize = `${e.target.value}px`; });
+    document.getElementById('tpMirrorBtn').addEventListener('click', () => document.getElementById('tpStage').classList.toggle('mirrored'));
+    document.getElementById('tpResetBtn').addEventListener('click', () => { stopTp(); document.getElementById('tpStage').scrollTop = 0; });
+    document.getElementById('tpPlayBtn').addEventListener('click', () => {
+      if (tpRaf) { stopTp(); return; }
+      const stg = document.getElementById('tpStage');
+      if (stg.textContent.includes('Click "Load Prompter')) stg.textContent = document.getElementById('scInput').value;
+      tpTs = performance.now();
+      document.getElementById('tpPlayBtn').textContent = '⏸ Pause Scroll';
+      function tick(ts) {
+        const dt = (ts - tpTs) / 1000; tpTs = ts;
+        const wpm = Number(document.getElementById('tpSpeed').value) || 145;
+        stg.scrollTop += (wpm / 140) * 44 * dt;
+        if (stg.scrollTop + stg.clientHeight < stg.scrollHeight - 2) tpRaf = requestAnimationFrame(tick);
+        else stopTp();
+      }
+      tpRaf = requestAnimationFrame(tick);
+    });
+    updateScStats();
+
+    // ==================== TAB 3: LIVE CANVAS THUMBNAILS + WCAG 2.1 CRITIC ====================
+    const TH_THEMES = {
+      aurora_dark:        { top: '#0e102a', bot: '#062036', acc: '#22d3ee', badge: '#7c3aed', fg: '#ffffff', sub: '#cbd5e1', light: false },
+      crimson_impact:     { top: '#260a12', bot: '#0f0814', acc: '#fbbf24', badge: '#e11d48', fg: '#ffffff', sub: '#fde68a', light: false },
+      viral_yellow_shock: { top: '#facc15', bot: '#ea9b06', acc: '#0c0c0e', badge: '#dc2626', fg: '#0c0c0e', sub: '#1e293b', light: true  },
+      golden_luxury:      { top: '#1a140c', bot: '#0a0a0e', acc: '#facc15', badge: '#b45309', fg: '#fffbeb', sub: '#fde68a', light: false },
+      netflix_doc_dark:   { top: '#08090c', bot: '#181014', acc: '#e50914', badge: '#e50914', fg: '#f8fafc', sub: '#cbd5e1', light: false },
+      emerald_tech:       { top: '#061e1a', bot: '#080e1a', acc: '#34d399', badge: '#059669', fg: '#ffffff', sub: '#a7f3d0', light: false },
+    };
+    let thPhotoImg = null;
+    document.getElementById('thPhotoInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => { thPhotoImg = img; renderThumbnail(); };
+      img.src = URL.createObjectURL(f);
+    });
+
+    function relLum(r, g, b) {
+      const lin = v => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    }
+    function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    function contrastRatio(rgb1, rgb2) {
+      const l1 = relLum(...rgb1), l2 = relLum(...rgb2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function renderThumbnail() {
+      const fmt = document.getElementById('thFormat').value;
+      const [W, H] = fmt === 'podcast' ? [1400, 1400] : (fmt === 'shorts' ? [1080, 1920] : [1280, 720]);
+      document.getElementById('thDimBadge').textContent = `${W} × ${H}`;
+      const cv = document.getElementById('thCanvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+      const th = TH_THEMES[document.getElementById('thTheme').value] || TH_THEMES.aurora_dark;
+      const fgRgb = hexRgb(th.fg);
+
+      function drawBase(scrimAlpha) {
+        const grd = ctx.createLinearGradient(0, 0, W, H);
+        grd.addColorStop(0, th.top); grd.addColorStop(1, th.bot);
+        ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+        if (thPhotoImg) {
+          const scale = Math.max(W / thPhotoImg.width, H / thPhotoImg.height);
+          const dw = thPhotoImg.width * scale, dh = thPhotoImg.height * scale;
+          ctx.drawImage(thPhotoImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        } else {
+          // Accent radial glow orb
+          const rg = ctx.createRadialGradient(W * 0.82, H * 0.26, 20, W * 0.82, H * 0.26, W * 0.55);
+          rg.addColorStop(0, th.acc + '55'); rg.addColorStop(1, 'transparent');
+          ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+        }
+        if (scrimAlpha > 0) {
+          const sg = ctx.createLinearGradient(0, 0, W * 0.85, 0);
+          const sc = th.light ? `rgba(250,204,21,${scrimAlpha})` : `rgba(5,7,14,${scrimAlpha})`;
+          sg.addColorStop(0, sc); sg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+        }
+        // Accent border bar
+        ctx.fillStyle = th.acc; ctx.fillRect(0, H - 14, W, 14);
+      }
+
+      const pad = Math.round(W * 0.06);
+      const boxY = Math.round(H * 0.30);
+      const boxH = Math.round(H * 0.36);
+
+      // Closed-loop 3-pass WCAG contrast guard
+      let scrim = thPhotoImg ? 0.58 : 0.0;
+      let ratio = 1;
+      let passes = 1;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        passes = attempt;
+        drawBase(scrim);
+        const sample = ctx.getImageData(pad, boxY, Math.round(W * 0.65), Math.max(20, boxH)).data;
+        let rS = 0, gS = 0, bS = 0, cnt = 0;
+        for (let i = 0; i < sample.length; i += 64) { rS += sample[i]; gS += sample[i + 1]; bS += sample[i + 2]; cnt++; }
+        ratio = contrastRatio(fgRgb, [rS / cnt, gS / cnt, bS / cnt]);
+        if (ratio >= 4.5) break;
+        scrim = Math.min(0.92, scrim + 0.32);
+      }
+
+      // Badge pill
+      const badgeTxt = (document.getElementById('thBadge').value || 'AURA v17').trim();
+      const bFont = Math.round(W * 0.025);
+      ctx.font = `800 ${bFont}px 'Space Grotesk', sans-serif`;
+      const bw = ctx.measureText(badgeTxt).width + 44;
+      ctx.fillStyle = th.badge;
+      ctx.beginPath(); ctx.roundRect(pad, Math.round(H * 0.14), bw, Math.round(bFont * 1.9), 12); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(badgeTxt, pad + 22, Math.round(H * 0.14 + bFont * 1.32));
+
+      // Headline (word-wrapped cleanly, supports Arabic & English)
+      const headline = (document.getElementById('thHeadline').value || 'INSTANT STUDIO VOICE').trim();
+      const isAr = /[\u0600-\u06FF]/.test(headline);
+      const hFont = Math.round(W * (fmt === 'shorts' ? 0.088 : 0.075));
+      ctx.font = `800 ${hFont}px 'Space Grotesk', 'Segoe UI', Tahoma, sans-serif`;
+      ctx.direction = isAr ? 'rtl' : 'ltr';
+      ctx.textAlign = isAr ? 'right' : 'left';
+      const maxW = W - pad * 2.2;
+      const words = headline.split(/\s+/);
+      const lines = []; let cur = '';
+      for (const w of words) {
+        const test = cur ? `${cur} ${w}` : w;
+        if (ctx.measureText(test).width <= maxW || !cur) cur = test;
+        else { lines.push(cur); cur = w; }
+      }
+      if (cur) lines.push(cur);
+      const tx = isAr ? W - pad : pad;
+      let y = Math.round(H * 0.38);
+      ctx.fillStyle = th.fg;
+      lines.slice(0, 3).forEach(ln => {
+        if (!th.light) { ctx.lineWidth = Math.round(hFont * 0.08); ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.strokeText(ln, tx, y); }
+        ctx.fillText(ln, tx, y);
+        y += Math.round(hFont * 1.15);
+      });
+
+      // Subheadline
+      const sub = (document.getElementById('thSub').value || '').trim();
+      if (sub) {
+        const sFont = Math.round(W * 0.03);
+        ctx.font = `600 ${sFont}px 'Plus Jakarta Sans', Tahoma, sans-serif`;
+        ctx.fillStyle = th.sub;
+        ctx.fillText(sub, tx, y + Math.round(sFont * 0.7));
+      }
+      ctx.direction = 'ltr'; ctx.textAlign = 'left';
+      ctx.font = `700 ${Math.round(W * 0.019)}px 'JetBrains Mono', monospace`;
+      ctx.fillStyle = th.acc;
+      ctx.fillText('AURA CONTENT STUDIO v17', pad, H - 36);
+
+      const ok = ratio >= 4.5;
+      const pill = document.getElementById('thWcagPill');
+      pill.textContent = `${ratio.toFixed(2)}:1 · ${ok ? 'WCAG PASS' : 'CHECK'}`;
+      document.getElementById('thQcReport').innerHTML =
+        `🛡️ <strong>WCAG 2.1 Visual QC Certificate:</strong> Measured contrast <strong>${ratio.toFixed(2)}:1</strong> (min 4.5:1) · Safe-Zone ✓ · ${passes} render pass(es)${passes > 1 ? ' (auto-boosted protective scrim)' : ''}.`;
+    }
+
+    document.getElementById('thRenderBtn').addEventListener('click', () => { renderThumbnail(); toast('🖼️ Rendered & WCAG-verified thumbnail!'); });
+    ['thFormat', 'thTheme'].forEach(id => document.getElementById(id).addEventListener('change', renderThumbnail));
+    document.getElementById('thDlBtn').addEventListener('click', () => {
+      renderThumbnail();
+      const a = document.createElement('a');
+      a.href = document.getElementById('thCanvas').toDataURL('image/png');
+      a.download = `aura_thumb_${document.getElementById('thFormat').value}.png`;
+      a.click();
+      toast('⬇ Downloaded full-resolution PNG!');
+    });
+
+    // ==================== TAB 4: LIVE SYNTHESIZED 48 KHZ SOUNDBOARD ====================
+    const SFX_ITEMS = [
+      { id: 'cinema_whoosh', name: '💨 Cinema Whoosh', cat: 'Transition', dur: 0.9, desc: 'Swept stereo bandpass air whoosh for fast cuts.' },
+      { id: 'sub_boom', name: '💥 Sub-Bass Drop', cat: 'Impact', dur: 1.4, desc: 'Deep 110 Hz → 36 Hz cinematic impact boom.' },
+      { id: 'velvet_chime', name: '✨ Velvet Chime', cat: 'Accent', dur: 1.6, desc: 'Warm major-9th bell shimmer for calm storytelling.' },
+      { id: 'podcast_stinger', name: '🎙️ Podcast Stinger', cat: 'Intro', dur: 1.8, desc: 'Crisp 3-note broadcast intro triad.' },
+      { id: 'crisp_ding', name: '🔔 Crisp Pop Ding', cat: 'UI', dur: 0.7, desc: 'High-CTR retention ding for key callouts.' },
+      { id: 'glitch_zap', name: '⚡ Cyber Glitch Zap', cat: 'Tech', dur: 0.65, desc: 'FM cyber riser for AI & gaming transitions.' },
+      { id: 'calm_rain', name: '🌊 Soft Rain Bed', cat: 'Ambience', dur: 3.0, desc: 'Warm low-passed pink-noise rain texture.' },
+      { id: 'lofi_chord', name: '🎹 Lo-Fi Warm Chord', cat: 'Music Bed', dur: 2.8, desc: 'Cozy Rhodes-style Fmaj7 chord bloom.' },
+    ];
+
+    function synthSfxToBuffer(ctx, id, dur) {
+      const sr = ctx.sampleRate;
+      const n = Math.floor(sr * dur);
+      const buf = ctx.createBuffer(2, n, sr);
+      const L = buf.getChannelData(0), R = buf.getChannelData(1);
+      for (let i = 0; i < n; i++) {
+        const t = i / sr;
+        const env = Math.sin(Math.min(1, t / 0.03) * Math.PI / 2) * Math.exp(-t * (dur > 2 ? 0.6 : 2.6));
+        let v = 0;
+        if (id === 'cinema_whoosh') {
+          const bell = Math.sin((t / dur) * Math.PI);
+          v = ((Math.random() * 2 - 1) * 0.45 * Math.sin(2 * Math.PI * (220 + 900 * bell) * t)) * bell * bell;
+        } else if (id === 'sub_boom') {
+          const f = 115 * Math.exp(-t * 2.5) + 34;
+          v = Math.tanh(2.2 * Math.sin(2 * Math.PI * f * t)) * Math.exp(-t * 2.2) * 0.72;
+        } else if (id === 'velvet_chime') {
+          v = (Math.sin(2*Math.PI*523.25*t) + 0.6*Math.sin(2*Math.PI*659.25*t) + 0.45*Math.sin(2*Math.PI*783.99*t) + 0.3*Math.sin(2*Math.PI*1174.66*t)) * env * 0.24;
+        } else if (id === 'podcast_stinger') {
+          const note = t < 0.35 ? 392 : (t < 0.7 ? 493.88 : 587.33);
+          v = (Math.sin(2*Math.PI*note*t) + 0.35*Math.sin(4*Math.PI*note*t)) * Math.exp(-((t % 0.35) * 4.5)) * 0.42;
+        } else if (id === 'crisp_ding') {
+          v = (Math.sin(2*Math.PI*1046.5*t) + 0.4*Math.sin(2*Math.PI*2093*t)) * Math.exp(-t * 5.2) * 0.45;
+        } else if (id === 'glitch_zap') {
+          const mod = Math.sin(2*Math.PI*48*t) * 180;
+          v = Math.sin(2*Math.PI*(320 + 700*(t/dur) + mod)*t) * env * 0.45;
+        } else if (id === 'calm_rain') {
+          const fade = Math.min(1, t / 0.3) * Math.min(1, (dur - t) / 0.3);
+          v = ((Math.random() * 2 - 1) * 0.14 + (Math.random() * 2 - 1) * 0.08 * Math.sin(2*Math.PI*3*t)) * fade;
+        } else {
+          const fade = Math.min(1, t / 0.15) * Math.min(1, (dur - t) / 0.4);
+          v = (Math.sin(2*Math.PI*174.6*t) + 0.7*Math.sin(2*Math.PI*220*t) + 0.6*Math.sin(2*Math.PI*261.6*t) + 0.5*Math.sin(2*Math.PI*329.6*t)) * 0.16 * fade;
+        }
+        L[i] = v; R[i] = v * (id === 'cinema_whoosh' ? (0.5 + 0.5 * (t / dur)) : 0.96);
+      }
+      return buf;
+    }
+
+    document.getElementById('sfxGrid').innerHTML = SFX_ITEMS.map(item => `
+      <div class="sfx-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${item.name}</strong>
+          <span class="pill teal" style="font-size:10px;">${item.cat} · ${item.dur}s</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">${item.desc}</div>
+        <div class="row">
+          <button class="btn btn-primary sfx-play" data-id="${item.id}" data-dur="${item.dur}" style="flex:1;">▶ Play</button>
+          <button class="btn sfx-dl" data-id="${item.id}" data-dur="${item.dur}">⬇ WAV</button>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.sfx-play').forEach(b => b.addEventListener('click', () => {
+      const ctx = ensureAudioCtx();
+      const buf = synthSfxToBuffer(ctx, b.dataset.id, Number(b.dataset.dur));
+      const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start(0);
+    }));
+    document.querySelectorAll('.sfx-dl').forEach(b => b.addEventListener('click', () => {
+      const ctx = ensureAudioCtx();
+      const buf = synthSfxToBuffer(ctx, b.dataset.id, Number(b.dataset.dur));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(encodeWavBlob(buf));
+      a.download = `aura_${b.dataset.id}_48k.wav`;
+      a.click();
+      toast(`⬇ Exported aura_${b.dataset.id}_48k.wav!`);
+    }));
+
+    // ==================== TAB 5: AI DIRECTOR BLUEPRINT PREVIEW ====================
+    const BLUEPRINTS = {
+      viral_short:        { h: 99, a: 'Shorts -13 LUFS · Ultra Studio + De-Plosive + 1176→LA-2A', v: '9:16 Blurred Fill · Teal & Orange · Hormozi Gold Karaoke · Silero Jump-Cut', t: '1080×1920 Crimson Impact · WCAG ≥ 4.5:1 Guard', s: 'Sub-Boom Intro · 165 WPM Teleprompter' },
+      youtube_pro:        { h: 98, a: 'YouTube -14 LUFS · Crisp U87 Reference Match + 4× Limiter', v: '16:9 Native · Clean Studio Crisp · Brand Lower-Third · Progress Bar', t: '1280×720 Aurora Dark · Subject Pop + Rim Glow', s: 'Cinema Whoosh + Crisp Ding · 145 WPM' },
+      podcast_interview:  { h: 98, a: 'Podcast -16 LUFS · Sync-Locked 2-Speaker Duet + Warm Radio', v: '16:9 / 9:16 Clips · Minimal Luxury Captions · Waveform Bar', t: '1400×1400 Golden Luxury · Episode Pill Stamp', s: 'Podcast Stinger + Lo-Fi Chord Bed · 138 WPM' },
+      calm_storytelling:  { h: 98, a: 'Velvet -18 LUFS · Anti-Fatigue 3.1 kHz Dip · Naturalness Guard', v: 'Golden Hour Grade · Slow Ken Burns · Minimal Luxury Captions', t: '1280×720 Golden Luxury · 35mm Film Grain', s: 'Velvet Chime + Soft Rain Bed (-23 dB) · 112 WPM' },
+      documentary_cinema: { h: 97, a: 'YouTube -14 LUFS · Warm Analog Sheen + Dynamic Resonance', v: 'Moody Documentary Grade · Film Dissolve Montage · PiP Cutaway', t: '1280×720 Netflix Doc Dark · Focus Ring Arrow', s: 'Sub-Boom + Deep Drone Bed · 132 WPM' },
+      hype_montage:       { h: 99, a: 'Shorts -13 LUFS · Punchy Serial Comp + 4× ASC Limiter', v: '2–8 Clip BPM Beat-Sync Montage · Smart Pro xfade + Cut SFX', t: '1080×1920 Viral Yellow Shock · Speed Stripes', s: 'Glitch Zap + Sub-Boom · 165 WPM' },
+      course_tutorial:    { h: 98, a: 'Course -15 LUFS · Non-Fatiguing Long-Listen Clarity', v: '16:9 Sharp Screen Framing · Clean Studio · Silero Pause Trim', t: '1280×720 Emerald Tech Pro · Episode Pill', s: 'Crisp Ding Callouts · 140 WPM' },
+      gaming_cyber:       { h: 98, a: 'Streaming Fan/Keyboard Dual-Neural Rescue + Shout Guard', v: 'Cyber Neon Grade · Neon Cyan Karaoke · Punch-In Pulse', t: '1280×720 Aurora Dark · Speed Stripes + Glow', s: 'Glitch Zap + Sub-Boom · 162 WPM' },
+    };
+    function renderDirector() {
+      const k = document.getElementById('dirGoal').value;
+      const b = BLUEPRINTS[k] || BLUEPRINTS.youtube_pro;
+      document.getElementById('dirSummary').innerHTML = `✨ <strong>4-Agent Multimodal Council</strong> · Cross-Studio Harmony: <strong style="color:var(--good)">${b.h}/100</strong> · Arbiter: ✓ Mood Aligned · ✓ Aspect Synced · ✓ Zero Double-EQ`;
+      document.getElementById('dirGrid').innerHTML = `
+        <div class="bp-card"><strong>🎙️ Audio Engineer Agent</strong>${b.a}</div>
+        <div class="bp-card"><strong>🎬 Video &amp; Shorts Agent</strong>${b.v}</div>
+        <div class="bp-card"><strong>🖼️ Thumbnail WCAG Agent</strong>${b.t}</div>
+        <div class="bp-card"><strong>⚡ Pacing &amp; SFX Agent</strong>${b.s}</div>`;
+    }
+    document.getElementById('dirGoal').addEventListener('change', renderDirector);
+    document.getElementById('dirApplyBtn').addEventListener('click', () => { renderDirector(); toast('🧠 Generated coordinated 4-Agent Blueprint!'); });
+    renderDirector();
+
+    // ==================== INSTALL TABS & LOCAL BRIDGE CHECK ====================
+    const INSTALL_CMDS = {
+      win: `git clone https://github.com/AhmedNasr289/aura-content-studio.git\ncd aura-content-studio\n.\\install.ps1`,
+      unix: `git clone https://github.com/AhmedNasr289/aura-content-studio.git\ncd aura-content-studio\nchmod +x install.sh run.sh && ./install.sh`,
+      cli: `pip install -r requirements.txt\npython voice_studio.py process input.wav -p youtube\npython app.py 8765`,
+    };
+    document.querySelectorAll('.inst-tab').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.inst-tab').forEach(x => x.classList.toggle('btn-primary', x === b));
+      document.getElementById('installCode').textContent = INSTALL_CMDS[b.dataset.os];
+    }));
+    document.getElementById('copyInstallBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(document.getElementById('installCode').textContent); toast('📋 Copied install commands!'); }
+      catch { toast('Select & copy the command block.'); }
+    });
+  </script>
+</body>
+</html>

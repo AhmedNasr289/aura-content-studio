@@ -2,9 +2,12 @@
 
 **100% Local, Offline, Closed-Loop Multi-Agent AI Studio for Creators** — Voice Mastering, Script & Teleprompter, Video/Montage/Auto-Shorts, WCAG-Verified Thumbnails, and Royalty-Free Soundboard in one zero-subscription local web app.
 
+[![Live Website](https://img.shields.io/badge/Live%20Website-GitHub%20Pages-f59e0b.svg)](https://ahmednasr289.github.io/aura-content-studio/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![100% Local](https://img.shields.io/badge/Privacy-100%25%20Local%20Offline-22c55e.svg)](#architecture)
+
+> **🌐 Try it live right now in your browser:** **https://ahmednasr289.github.io/aura-content-studio/** (interactive Web Audio mastering sandbox, AR/EN teleprompter & script coach, WCAG thumbnail generator & 48 kHz soundboard — or install locally below for the full ONNX/Whisper/FFmpeg v17 engine!)
 
 ---
 
