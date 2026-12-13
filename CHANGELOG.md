@@ -2,6 +2,12 @@
 
 All notable changes to **AURA Content Studio** are documented in this file.
 
+## [17.0.1] — 2026-12-13 — FFmpeg 8.0+ Cross-Platform Compatibility
+
+### Fixed
+- Added auto-detecting `get_ffmpeg_filter_script_flag()` in `analyzer.py` returning `-/filter_complex` on FFmpeg 7.0+/8.0+ (where `-filter_complex_script` was removed) with fallback to `-filter_complex_script` on legacy FFmpeg 5/6, applied across `filler_cleaner.py`, `jumpcut_engine.py`, `montage_engine.py`, and `video_studio.py`.
+- Verified GitHub Actions CI green on both `ubuntu-latest` and `windows-latest` (Python 3.12 + FFmpeg 8.x).
+
 ## [17.0.0] — 2026-12-13 — True Closed-Loop Multi-Agent Studio
 
 ### Added

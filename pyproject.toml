@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aura-content-studio"
-version = "17.0.0"
+version = "17.0.1"
 description = "100% Local Offline Closed-Loop Multi-Agent AI Voice Mastering, Video/Montage/Auto-Shorts, Thumbnail WCAG Critic, Script/Teleprompter & Soundboard Studio."
 readme = "README.md"
 license = { file = "LICENSE" }
