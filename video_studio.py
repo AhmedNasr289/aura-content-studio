@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Sequence, Tuple
 from PIL import Image, ImageDraw, ImageFilter
 
 from agent_master import run_agentic_master
-from analyzer import AudioMetrics, analyze_audio, get_ffmpeg_exe
+from analyzer import AudioMetrics, analyze_audio, get_ffmpeg_exe, get_ffmpeg_filter_script_flag
 from brand_kit import hex_to_ass_bgr, hex_to_rgb, load_brand_kit
 from jumpcut_engine import jumpcut_media
 from models import ffmpeg_escape_path
@@ -674,7 +674,7 @@ def process_video_studio(
             "-i", str(working_video),
             "-i", str(mastered_wav),
             *extra_inputs,
-            "-filter_complex_script", str(v_script),
+            get_ffmpeg_filter_script_flag(), str(v_script),
             "-map", "[vout]",
             "-map", "1:a:0",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",

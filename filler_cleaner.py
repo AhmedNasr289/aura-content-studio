@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List
 
-from analyzer import analyze_audio, get_ffmpeg_exe
+from analyzer import analyze_audio, get_ffmpeg_exe, get_ffmpeg_filter_script_flag
 from processor import _codec_args
 from transcriber import _decode_to_16k_mono_float32, _get_model
 
@@ -142,7 +142,7 @@ def remove_fillers(
         fc_file.write_text(fc, encoding="utf-8")
         cmd = [
             ffmpeg, "-hide_banner", "-y", "-i", str(src),
-            "-filter_complex_script", str(fc_file), "-map", "[out]",
+            get_ffmpeg_filter_script_flag(), str(fc_file), "-map", "[out]",
             *codec, str(dst),
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)

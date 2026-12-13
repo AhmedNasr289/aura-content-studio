@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Sequence, Tuple
 from PIL import Image, ImageDraw, ImageFont
 
 from agent_master import run_agentic_master
-from analyzer import AudioMetrics, analyze_audio, get_ffmpeg_exe
+from analyzer import AudioMetrics, analyze_audio, get_ffmpeg_exe, get_ffmpeg_filter_script_flag
 from beat_detector import analyze_beats
 from brand_kit import hex_to_rgb, load_brand_kit
 from models import ffmpeg_escape_path
@@ -728,7 +728,7 @@ def render_video_montage(
         aproc = subprocess.run(
             [
                 ffmpeg, "-hide_banner", "-y", *a_cmd_inputs,
-                "-filter_complex_script", str(a_script),
+                get_ffmpeg_filter_script_flag(), str(a_script),
                 "-map", f"[{prev_a}]", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(stitched_wav),
             ],
             capture_output=True, text=True, check=False,
@@ -848,7 +848,7 @@ def render_video_montage(
                 sproc = subprocess.run(
                     [
                         ffmpeg, "-hide_banner", "-y", *sfx_inputs,
-                        "-filter_complex_script", str(sfx_script), "-map", "[aout]",
+                        get_ffmpeg_filter_script_flag(), str(sfx_script), "-map", "[aout]",
                         "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le", str(sfx_wav),
                     ],
                     capture_output=True, text=True, check=False,
@@ -941,7 +941,7 @@ def render_video_montage(
         vproc = subprocess.run(
             [
                 ffmpeg, "-hide_banner", "-y", *v_inputs,
-                "-filter_complex_script", str(v_script),
+                get_ffmpeg_filter_script_flag(), str(v_script),
                 "-map", "[vout]", "-map", f"{audio_input_idx}:a:0",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart",

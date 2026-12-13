@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List
@@ -14,9 +15,35 @@ import imageio_ffmpeg
 from presets import VoicePreset
 
 
+_FC_SCRIPT_FLAG: str | None = None
+
+
 def get_ffmpeg_exe() -> str:
     """Return the path to the bundled FFmpeg executable."""
     return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def get_ffmpeg_filter_script_flag() -> str:
+    """Return '-/filter_complex' on FFmpeg 7.0+/8.0+ (where -filter_complex_script was removed), else '-filter_complex_script'."""
+    global _FC_SCRIPT_FLAG
+    if _FC_SCRIPT_FLAG is not None:
+        return _FC_SCRIPT_FLAG
+    ffmpeg = get_ffmpeg_exe()
+    try:
+        with tempfile.TemporaryDirectory(prefix="aura_fc_probe_") as tmp:
+            probe_f = Path(tmp) / "probe.ffscript"
+            probe_f.write_text("[0:a]anull[out]", encoding="utf-8")
+            p = subprocess.run(
+                [
+                    ffmpeg, "-hide_banner", "-y", "-f", "lavfi", "-i", "sine=duration=0.1",
+                    "-/filter_complex", str(probe_f), "-map", "[out]", "-f", "null", "-",
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            _FC_SCRIPT_FLAG = "-/filter_complex" if p.returncode == 0 else "-filter_complex_script"
+    except Exception:
+        _FC_SCRIPT_FLAG = "-/filter_complex"
+    return _FC_SCRIPT_FLAG
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Sequence, Tuple
 
-from analyzer import analyze_audio, get_ffmpeg_exe
+from analyzer import analyze_audio, get_ffmpeg_exe, get_ffmpeg_filter_script_flag
 from transcriber import _decode_to_16k_mono_float32, _get_model
 from vad_engine import analyze_speech_vad
 
@@ -250,7 +250,7 @@ def jumpcut_media(
             fc_file.write_text(fc, encoding="utf-8")
             cmd = [
                 ffmpeg, "-hide_banner", "-y", "-i", str(src),
-                "-filter_complex_script", str(fc_file), "-map", "[vout]", "-map", "[aout]",
+                get_ffmpeg_filter_script_flag(), str(fc_file), "-map", "[vout]", "-map", "[aout]",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart",
                 "-c:a", "aac", "-b:a", "192k", str(dst),
             ]
@@ -258,7 +258,7 @@ def jumpcut_media(
             fc = ";\n".join(fc_parts) + f";\n{''.join(concat_inputs)}concat=n={len(keep)}:v=0:a=1[aout]"
             fc_file.write_text(fc, encoding="utf-8")
             codec = ["-c:a", "pcm_s24le"] if dst.suffix.lower() == ".wav" else ["-c:a", "libmp3lame", "-b:a", "192k"]
-            cmd = [ffmpeg, "-hide_banner", "-y", "-i", str(src), "-filter_complex_script", str(fc_file), "-map", "[aout]", *codec, str(dst)]
+            cmd = [ffmpeg, "-hide_banner", "-y", "-i", str(src), get_ffmpeg_filter_script_flag(), str(fc_file), "-map", "[aout]", *codec, str(dst)]
 
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
