@@ -1,0 +1,8 @@
+numpy>=2.0.0
+pillow>=10.4.0
+onnxruntime>=1.18.0
+faster-whisper>=1.1.0
+imageio-ffmpeg>=0.5.1
+# Optional: enhanced Arabic RTL ligature shaping in Thumbnails
+arabic-reshaper>=3.0.0
+python-bidi>=0.6.0

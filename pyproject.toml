@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-content-studio"
+version = "17.0.0"
+description = "100% Local Offline Closed-Loop Multi-Agent AI Voice Mastering, Video/Montage/Auto-Shorts, Thumbnail WCAG Critic, Script/Teleprompter & Soundboard Studio."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Ahmed Nasr" }]
+keywords = [
+    "audio-mastering",
+    "voice-editor",
+    "ai-audio",
+    "noise-cancellation",
+    "podcast",
+    "youtube",
+    "video-editing",
+    "shorts",
+    "whisper",
+    "onnx",
+    "ffmpeg",
+    "content-creator",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "numpy>=2.0.0",
+    "pillow>=10.4.0",
+    "onnxruntime>=1.18.0",
+    "faster-whisper>=1.1.0",
+    "imageio-ffmpeg>=0.5.1",
+]
+
+[project.optional-dependencies]
+arabic = [
+    "arabic-reshaper>=3.0.0",
+    "python-bidi>=0.6.0",
+]
+
+[project.scripts]
+aura-studio = "app:run_server"
+aura-cli = "voice_studio:main"
+
+[project.urls]
+Homepage = "https://github.com/AhmedNasr289/aura-content-studio"
+Repository = "https://github.com/AhmedNasr289/aura-content-studio"
+Issues = "https://github.com/AhmedNasr289/aura-content-studio/issues"

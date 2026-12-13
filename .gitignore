@@ -1,0 +1,48 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# Local runtime workspaces, watch folders & generated media
+workspace/
+inbox/
+outbox/
+sfx_library/
+models/
+
+# User-specific local persistence & creator DNA state (auto-created at runtime)
+learning_store.json
+brand_kit.json
+custom_profiles.json
+reference_tone_profiles.json
+scripts_store.json
+
+# Stray media / archives
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.webm
+*.mp4
+*.mov
+*.mkv
+*.ass
+*.srt
+*.vtt
+*.zip
+
+# Secrets, OS & editor metadata
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
