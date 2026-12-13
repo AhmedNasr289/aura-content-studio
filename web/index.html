@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA Content Studio v16 — Ultra Recording Studio Mastering & Flagship Console</title>
+  <title>AURA Content Studio v17 — Closed-Loop Multi-Agent Creator Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -2697,7 +2697,10 @@
         cohParts.push(`📜 <strong>Script Audited:</strong> ${sa.detected_language.toUpperCase()} · Hook ${sa.hook_score}/100 · ${sa.spoken_word_count}w (~${Math.round(sa.est_duration_sec)}s @ ${sa.recommended_wpm} WPM)`);
       }
       if (Array.isArray(bp.coherence_checks) && bp.coherence_checks.length) {
-        cohParts.push(`🛡️ <strong>Arbiter:</strong> ${bp.coherence_checks.map(escHtml).join(' · ')}`);
+        const fmtCheck = ck => (typeof ck === 'string')
+          ? escHtml(ck)
+          : `${ck.passed === false ? '⚠' : '✓'} ${escHtml(ck.rule || '')}${ck.resolution ? ` (${escHtml(ck.resolution)})` : ''}`;
+        cohParts.push(`🛡️ <strong>Arbiter:</strong> ${bp.coherence_checks.map(fmtCheck).join(' · ')}`);
       }
       if (cohParts.length) {
         cohBox.innerHTML = cohParts.join('<br/>');
